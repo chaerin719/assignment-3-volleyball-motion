@@ -45,6 +45,10 @@ def main():
 
     median3 = median_filter(raw, 3)
     median5_corrected = trim_to_ground(median_filter(raw, 5))
+    swapped = raw.copy()
+    # 원본 영상에서 좌우 발목 표시가 뒤바뀐 19번 프레임(0부터 계산)만 수정한다.
+    swapped[19, [27, 28]] = raw[19, [28, 27]]
+    swap_corrected = trim_to_ground(swapped)
     results = {
         "Raw": raw,
         "Height": trim_to_ground(raw),
@@ -52,6 +56,7 @@ def main():
         "Median 3 + height": trim_to_ground(median3),
         "Median 5 + height": median5_corrected,
         "Median 7 + height": trim_to_ground(median_filter(raw, 7)),
+        "Ankle swap + height": swap_corrected,
     }
     figure = Figure(figsize=(10, 3.5), layout="constrained")
     ankle_axis, wrist_axis = figure.subplots(1, 2)
