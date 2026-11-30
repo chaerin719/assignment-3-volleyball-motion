@@ -1,0 +1,8 @@
+/.venv-assignment3/
+__pycache__/
+/input/
+/reference/
+/output/
+/visualization/
+/report/
+/WORKLOG.md
